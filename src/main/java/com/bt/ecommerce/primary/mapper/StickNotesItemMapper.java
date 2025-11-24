@@ -19,8 +19,8 @@ public interface StickNotesItemMapper {
     StickyNotesItem mapToPojo(@MappingTarget StickyNotesItem saveStickyNotesItem, StickyNotesItemDto.UpdateStickyNotesItem update);
     StickyNotesItemDto.DetailStickyNotesItem mapToStickyNotesItemDetailDto(StickyNotesItem saveStickyNotesItem);
 
-    @Mapping(expression = "java(publisher.getUuid())", target = "key")
-    @Mapping(expression = "java(publisher.getUuid())", target = "value")
-    @Mapping(expression = "java(publisher.getTitle())", target = "label")
+    @Mapping(expression = "java(saveStickyNotesItem.getUuid())", target = "key")
+    @Mapping(expression = "java(saveStickyNotesItem.getUuid())", target = "value")
+    @Mapping(expression = "java(saveStickyNotesItem.getTitle())", target = "label")
     KeyValueDto mapToKeyPairDto(StickyNotesItem saveStickyNotesItem);
 }
