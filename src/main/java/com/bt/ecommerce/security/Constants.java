@@ -27,7 +27,8 @@ public class Constants {
             "/pages/**",
             "/encodeRajLMS/**",
             "/decodeRajLMS/**",
-            "/customer/v1/razorPay/webHookTransaction/**"
+            "/customer/v1/razorPay/webHookTransaction/**",
+            "/customer/v1/razorPay/webHookTransactionNew/**"
     };
     public static final String[] MONITORING_PATTERNS = new String[]{"/actuator/**"};
     public static final String[] PROTECTED_PATTERNS = new String[]{"/admin/**", "/customer/**"  ,"/ops/**","/store/**"};

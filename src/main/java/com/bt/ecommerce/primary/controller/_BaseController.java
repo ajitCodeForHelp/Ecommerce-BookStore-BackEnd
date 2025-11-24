@@ -38,5 +38,8 @@ public class _BaseController {
     @Autowired protected InventoryCartService inventoryCartService;
     @Autowired protected VendorService vendorService;
 
+    @Autowired protected StickyNotesItemService stickyNotesItemService;
+
+
 
 }

@@ -37,6 +37,8 @@ public class _BaseService {
     @Autowired protected OrderHistoryRepository orderHistoryRepository;
     @Autowired protected CourierPartnerRepository courierPartnerRepository;
     @Autowired protected VendorRepository vendorRepository;
+    @Autowired protected StickyNotesItemRepository stickyNotesItemRepository;
+
     protected DataTableResponsePacket getDataTableResponsePacket(Page pageData, List data) {
         DataTableResponsePacket responsePacket = new DataTableResponsePacket();
         responsePacket.setCurrentPage(pageData.getNumber());

@@ -61,6 +61,20 @@ public class RazorPayController {
         }
         return new ResponseEntity<>(responsePacket, HttpStatus.OK);
     }
+
+    @PostMapping(value = "/webHookTransactionNew")
+    public ResponseEntity<ResponsePacket> handleWebhookNew(
+            @RequestHeader("X-Razorpay-Signature") String signature,@RequestBody String payload) {
+        logger.info("RazorPayController.webHookTransaction");
+        ResponsePacket responsePacket;
+        try {
+            String responseStatus = razorPayService.handleWebhook(signature,payload);
+            responsePacket = new ResponsePacket<>(0, "webHook-Transaction Created", responseStatus);
+        } catch (Exception e) {
+            responsePacket = new ResponsePacket<>(1, e.getMessage(), null);
+        }
+        return new ResponseEntity<>(responsePacket, HttpStatus.OK);
+    }
     @GetMapping(value ="/updateStatus/{plinkId}")
     public ResponseEntity<ResponsePacket> updateStatus(@PathVariable(value = "plinkId") String plinkId) {
         ResponsePacket responsePacket;

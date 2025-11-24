@@ -183,5 +183,14 @@ public class AdminItemController extends _BaseController {
                 .build(), HttpStatus.OK);
     }
 
-
+    @TranslateResponseMessage
+    @DeleteMapping("/hard-delete/{uuid}")
+    protected ResponseEntity<ResponsePacket> hardDelete(@PathVariable("uuid") String uuid) throws BadRequestException {
+        SystemUser loggedInUser = (SystemUser) SpringBeanContext.getBean(JwtUserDetailsService.class).getLoggedInUser();
+        itemService.hardDelete(uuid);
+        return new ResponseEntity<>(ResponsePacket.builder()
+                .errorCode(0)
+                .message("ecommerce.common.message.deleted")
+                .build(), HttpStatus.OK);
+    }
 }

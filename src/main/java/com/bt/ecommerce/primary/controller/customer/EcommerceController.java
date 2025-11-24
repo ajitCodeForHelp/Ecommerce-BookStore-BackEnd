@@ -78,6 +78,17 @@ public class EcommerceController extends _BaseController {
                 .build(), HttpStatus.OK);
     }
 
+
+    @TranslateResponseMessage
+    @GetMapping("/get-sticky-notes-category-item-details/{categoryUuid}")
+    protected ResponseEntity<ResponsePacket> getStickyNotesCategoryItemDetails(@PathVariable("categoryUuid") String categoryUuid) {
+        return new ResponseEntity<>(ResponsePacket.builder()
+                .errorCode(0)
+                .message("ecommerce.common.message.category_item_details")
+                .responsePacket(ecommerceService.getStickyNotesCategoryItemDetails(categoryUuid))
+                .build(), HttpStatus.OK);
+    }
+
     @GetMapping("/updateItemCodeForExistingItem")
     protected void updateItemCodeForExistingItem() {
         itemService.updateItemCodesForExistingItems();

@@ -122,28 +122,80 @@ public class InventoryCartService extends _BaseService {
         return InventoryCartMapper.MAPPER.mapToDetailInventoryCartDto(cart);
     }
 
+//    private InventoryCart mapToCartItem(InventoryCart cart, InventoryCartDto.UpdateInventoryCart cartDto) throws BadRequestException {
+//        if (cartDto.getItemQuantityMap() != null && !cartDto.getItemQuantityMap().isEmpty()) {
+//            List<ObjectId> itemIds = new ArrayList<>();
+//            List<InventoryCart.ItemDetail> itemDetailList = new ArrayList<>();
+//            for (String itemUuid : cartDto.getItemQuantityMap().keySet()) {
+//                Item item = itemRepository.findByUuid(itemUuid);
+//                Long itemQuantity = cartDto.getItemQuantityMap().get(itemUuid);
+//                if (itemQuantity < 1) {
+//                    throw new BadRequestException("Please provide a valid item quantity");
+//                }
+//                if (item == null) {
+//                    throw new BadRequestException("Invalid item selection");
+//                }
+//                if (item.isDeleted() || !item.isActive()) {
+//                    throw new BadRequestException("Invalid item selection, Please select a active item");
+//                }
+//                // Map a new item To cart
+//                InventoryCart.ItemDetail itemDetail = ItemMapper.MAPPER.mapToInventoryCartItem(item);
+//                itemDetail.setQuantity(itemQuantity);
+//                itemIds.add(item.getId());
+//                itemDetailList.add(itemDetail);
+//            }
+//            cart.setItemIds(itemIds);
+//            cart.setItemDetailList(itemDetailList);
+//        }
+//
+//        // To Add Item First Time in Cart
+//        if (cartDto.getItemUuid() != null) {
+//            Item item = itemRepository.findByUuid(cartDto.getItemUuid());
+//            if (item == null) {
+//                throw new BadRequestException("Invalid item selection");
+//            }
+//            if (item.isDeleted() || !item.isActive()) {
+//                throw new BadRequestException("Invalid item selection, Please select a active item");
+//            }
+//            InventoryCart.ItemDetail itemDetail = null;
+//            if (cart.getItemIds().contains(item.getId())) {
+//                for (InventoryCart.ItemDetail detail : cart.getItemDetailList()) {
+//                    if (item.getUuid().equals(detail.getItemUuid())) {
+//                        itemDetail = detail;
+//                        break;
+//                    }
+//                }
+//            } else {
+//                // Map a new item To cart
+//                itemDetail = ItemMapper.MAPPER.mapToInventoryCartItem(item);
+//                cart.getItemIds().add(item.getId());
+//            }
+//            cart.getItemDetailList().add(itemDetail);
+//        }
+//        return cart;
+//    }
+
+
     private InventoryCart mapToCartItem(InventoryCart cart, InventoryCartDto.UpdateInventoryCart cartDto) throws BadRequestException {
         if (cartDto.getItemQuantityMap() != null && !cartDto.getItemQuantityMap().isEmpty()) {
             List<ObjectId> itemIds = new ArrayList<>();
             List<InventoryCart.ItemDetail> itemDetailList = new ArrayList<>();
+
             for (String itemUuid : cartDto.getItemQuantityMap().keySet()) {
                 Item item = itemRepository.findByUuid(itemUuid);
                 Long itemQuantity = cartDto.getItemQuantityMap().get(itemUuid);
-                if (itemQuantity < 1) {
-                    throw new BadRequestException("Please provide a valid item quantity");
-                }
-                if (item == null) {
+
+                if (itemQuantity < 1) throw new BadRequestException("Please provide a valid item quantity");
+                if (item == null || item.isDeleted() || !item.isActive()) {
                     throw new BadRequestException("Invalid item selection");
                 }
-                if (item.isDeleted() || !item.isActive()) {
-                    throw new BadRequestException("Invalid item selection, Please select a active item");
-                }
-                // Map a new item To cart
+
                 InventoryCart.ItemDetail itemDetail = ItemMapper.MAPPER.mapToInventoryCartItem(item);
                 itemDetail.setQuantity(itemQuantity);
                 itemIds.add(item.getId());
                 itemDetailList.add(itemDetail);
             }
+
             cart.setItemIds(itemIds);
             cart.setItemDetailList(itemDetailList);
         }
@@ -151,27 +203,25 @@ public class InventoryCartService extends _BaseService {
         // To Add Item First Time in Cart
         if (cartDto.getItemUuid() != null) {
             Item item = itemRepository.findByUuid(cartDto.getItemUuid());
-            if (item == null) {
+            if (item == null || item.isDeleted() || !item.isActive()) {
                 throw new BadRequestException("Invalid item selection");
             }
-            if (item.isDeleted() || !item.isActive()) {
-                throw new BadRequestException("Invalid item selection, Please select a active item");
-            }
-            InventoryCart.ItemDetail itemDetail = null;
-            if (cart.getItemIds().contains(item.getId())) {
-                for (InventoryCart.ItemDetail detail : cart.getItemDetailList()) {
-                    if (item.getUuid().equals(detail.getItemUuid())) {
-                        itemDetail = detail;
-                        break;
-                    }
+
+            boolean exists = false;
+            for (InventoryCart.ItemDetail detail : cart.getItemDetailList()) {
+                if (item.getUuid().equals(detail.getItemUuid())) {
+                    exists = true;
+                    break;
                 }
-            } else {
-                // Map a new item To cart
-                itemDetail = ItemMapper.MAPPER.mapToInventoryCartItem(item);
-                cart.getItemIds().add(item.getId());
             }
-            cart.getItemDetailList().add(itemDetail);
+
+            if (!exists) {
+                InventoryCart.ItemDetail itemDetail = ItemMapper.MAPPER.mapToInventoryCartItem(item);
+                cart.getItemIds().add(item.getId());
+                cart.getItemDetailList().add(itemDetail);
+            }
         }
+
         return cart;
     }
 

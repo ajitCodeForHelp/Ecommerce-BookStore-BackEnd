@@ -405,4 +405,9 @@ public class ItemService extends _BaseService implements _BaseServiceImpl {
         return new PageImpl<>(items, pageable, total);
     }
 
+    public void hardDelete(String uuid) throws BadRequestException {
+        Item item = findByUuid(uuid);
+        itemRepository.delete(item);
+    }
+
 }
