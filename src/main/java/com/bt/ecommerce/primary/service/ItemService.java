@@ -5,9 +5,7 @@ import com.bt.ecommerce.bean.KeyValueDto;
 import com.bt.ecommerce.configuration.SpringBeanContext;
 import com.bt.ecommerce.exception.BadRequestException;
 import com.bt.ecommerce.primary.dto.AbstractDto;
-import com.bt.ecommerce.primary.dto.CategoryDto;
 import com.bt.ecommerce.primary.dto.ItemDto;
-import com.bt.ecommerce.primary.mapper.CategoryMapper;
 import com.bt.ecommerce.primary.mapper.ItemMapper;
 import com.bt.ecommerce.primary.pojo.Category;
 import com.bt.ecommerce.primary.pojo.Item;
@@ -17,7 +15,6 @@ import com.bt.ecommerce.primary.pojo.common.BasicParent;
 import com.bt.ecommerce.primary.repository.SequenceRepository;
 import com.bt.ecommerce.utils.TextUtils;
 import lombok.extern.slf4j.Slf4j;
-import org.bson.types.ObjectId;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.data.domain.*;
 import org.springframework.data.mongodb.core.MongoTemplate;
@@ -231,6 +228,8 @@ public class ItemService extends _BaseService implements _BaseServiceImpl {
         Pageable pageable = PageRequest.of(0, 50);
         if (TextUtils.isEmpty(search)) return null;
         List<Item> itemList = itemRepository.findByTitle(search, pageable);
+//        List<Item> itemList = itemRepository.findAll();
+
         if (TextUtils.isEmpty(itemList)) return null;
         return itemList.stream()
                 .map(item -> ItemMapper.MAPPER.mapToItemSearchDto(item))

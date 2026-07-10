@@ -62,6 +62,10 @@ public class EcommerceBean {
         private BasicParent publisherDetails;
         private BasicParent taxDetails;
         private String itemCode;
+        private Boolean isFreeShipping = Boolean.FALSE;
+
+        private String videoUrl;
+        private String pdfUrl;
 
     }
 

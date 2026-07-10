@@ -32,6 +32,12 @@ public class ItemDto extends AbstractDto{
         private String taxUuid;
         private String otherDataJson;
 
+        private Boolean isFreeShipping = Boolean.FALSE;
+
+        private String videoUrl;
+        private String pdfUrl;
+
+
     }
     @Setter
     @Getter
@@ -51,6 +57,11 @@ public class ItemDto extends AbstractDto{
         private String publisherUuid;
         private String taxUuid;
         private String otherDataJson;
+        private Boolean isFreeShipping = Boolean.FALSE;
+
+        private String videoUrl;
+        private String pdfUrl;
+
     }
     @Setter
     @Getter
@@ -72,6 +83,11 @@ public class ItemDto extends AbstractDto{
         private String otherDataJson;
         private Boolean stockOut;
         private String itemCode;
+        private Boolean isFreeShipping = Boolean.FALSE;
+
+        private String videoUrl;
+        private String pdfUrl;
+
     }
 
     @Setter
@@ -104,6 +120,11 @@ public class ItemDto extends AbstractDto{
         private BasicParent publisherDetails;
         private BasicParent taxDetails;
         private String itemCode;
+        private Boolean isFreeShipping = Boolean.FALSE;
+
+        private String videoUrl;
+        private String pdfUrl;
+
 
     }
 

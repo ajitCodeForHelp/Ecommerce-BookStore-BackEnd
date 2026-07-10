@@ -2,8 +2,10 @@ package com.bt.ecommerce.primary.repository;
 
 import com.bt.ecommerce.primary.pojo.Item;
 import org.bson.types.ObjectId;
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
+import org.springframework.data.mongodb.core.MongoTemplate;
 import org.springframework.data.mongodb.repository.MongoRepository;
 import org.springframework.data.mongodb.repository.Query;
 
@@ -109,17 +111,35 @@ public interface ItemRepository extends MongoRepository<Item, ObjectId> {
 //            "}")
 //    List<Item> findByTitle(String search, Pageable pageable);
 
-    @Query(value = "" +
-            "{" +
-            "  '$and' : [" +
-            "    { 'active' : { '$eq' : true } }," +
-            "    { '$or' : [" +
-            "      { 'title' : { '$regularExpression' : { 'pattern' : ?0, 'options' : 'i' } } }," +
-            "      { 'description' : { '$regularExpression' : { 'pattern' : ?0, 'options' : 'i' } } }" +
+//    @Query(value = "" +
+//            "{" +
+//            "  '$and' : [" +
+//            "    { 'active' : { '$eq' : true } }," +
+//            "    { '$or' : [" +
+//            "      { 'title' : { '$regularExpression' : { 'pattern' : ?0, 'options' : 'i' } } }," +
+//            "      { 'description' : { '$regularExpression' : { 'pattern' : ?0, 'options' : 'i' } } }" +
+//            "    ] }" +
+//            "  ]" +
+//            "}")
+//    List<Item> findByTitle(String search, Pageable pageable);
+
+    @Query(value = "{" +
+            "  '$and': [" +
+            "    { 'active': true }," +
+            "    { '$or': [" +
+            "      { 'title': { '$regex': ?0, '$options': 'i' } }," +
+            "      { 'description': { '$regex': ?0, '$options': 'i' } }," +
+//            "      { 'otherDataJson': { '$regex': '\"author\"\\s*:\\s*\"' + ?0 + '\"', '$options': 'i' } }" +
+            "      { 'otherDataJson': { '$regex': ?0, '$options': 'i' } }," +
+
             "    ] }" +
             "  ]" +
             "}")
     List<Item> findByTitle(String search, Pageable pageable);
+
+
+
+
 
 
     List<Item> findByPublisherId(ObjectId publisherId);

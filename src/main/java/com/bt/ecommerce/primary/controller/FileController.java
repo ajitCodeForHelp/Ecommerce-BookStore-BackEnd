@@ -1,9 +1,6 @@
 package com.bt.ecommerce.primary.controller;
 
 import com.bt.ecommerce.bean.ResponsePacket;
-import com.bt.ecommerce.configuration.SpringBeanContext;
-import com.bt.ecommerce.primary.pojo.user.SystemUser;
-import com.bt.ecommerce.security.JwtUserDetailsService;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
