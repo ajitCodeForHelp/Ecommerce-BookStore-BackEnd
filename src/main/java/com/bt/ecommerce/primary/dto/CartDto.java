@@ -7,7 +7,9 @@ import lombok.NoArgsConstructor;
 import lombok.Setter;
 
 import java.util.ArrayList;
+import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
 
 @Getter
 @Setter
@@ -19,7 +21,10 @@ public class CartDto extends AbstractDto{
     public static class UpdateCart {
         private String addressUuid;
         private String itemUuid;
+        private Map<String, Long> itemQuantityMap = new HashMap<>();
         private String couponCodeUuid;
+        private boolean standardDelivery = true;
+        private boolean cashOnDelivery;
     }
 
     @Getter
@@ -36,6 +41,10 @@ public class CartDto extends AbstractDto{
         private double packingCharges = 0.0;
         private double deliveryCharges = 0.0;
         private double orderTotal = 0.0;
+        private boolean standardDelivery;
+        private double codCharges = 0.0;
+        private boolean cashOnDelivery;
+        private boolean codAvailable;
     }
 
     @Getter

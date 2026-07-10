@@ -8,22 +8,33 @@ public enum SettingEnum {
 
     // Toggle Setting > Boolean
     TestMode("TestMode"),
-    AdminLogin("AdminLogin"),
+//    AdminLogin("AdminLogin"),
     StaffLogin("StaffLogin"),
     UnderMaintenance("UnderMaintenance"),
-
     // Double Setting
     PackingWeight("PackingWeight"),
+
+    CodCharges("CodCharges"),
+
     PackingCharges("PackingCharges"),
     AppVersion("AppVersion"),
 
     // String Setting
     BaseUrl("BaseUrl"),
-    NotificationEmailTo("NotificationEmailTo"),
+    SupportEmail("SupportEmail"),
+    SupportContactNo("SupportContactNo"),
+    CompanyAddress("CompanyAddress"),
+    HeaderAlertLine("HeaderAlertLine"),
 
     // DeliveryCharges Json >
-    DeliveryChargeJson("DeliveryChargeJson");
+    DeliveryChargeJson("DeliveryChargeJson"),
 
+    CashOnDelivery("CashOnDelivery"),
+    FacebookUrl("facebookUrl"),
+    TwitterUrl("TwitterUrl"),
+    YoutubeUrl("YoutubeUrl"),
+    TelegramUrl ("TelegramUrl"),
+    InstagramUrl("InstagramUrl");
     String type;
 
     SettingEnum(String type) {
@@ -38,9 +49,10 @@ public enum SettingEnum {
     public static List<SettingEnum> getToggleSettingsKey() {
         List<SettingEnum> settingList = new ArrayList<>();
         settingList.add(TestMode);
-        settingList.add(AdminLogin);
+//        settingList.add(AdminLogin);
         settingList.add(StaffLogin);
         settingList.add(UnderMaintenance);
+        settingList.add(CashOnDelivery);
         return settingList;
     }
 
@@ -49,13 +61,22 @@ public enum SettingEnum {
         settingList.add(AppVersion);
         settingList.add(PackingCharges);
         settingList.add(PackingWeight);
+        settingList.add(CodCharges);
         return settingList;
     }
 
     public static List<SettingEnum> getStringSettingsKey() {
         List<SettingEnum> settingList = new ArrayList<>();
         settingList.add(BaseUrl);
-        settingList.add(NotificationEmailTo);
+        settingList.add(SupportContactNo);
+        settingList.add(SupportEmail);
+        settingList.add(CompanyAddress);
+        settingList.add(HeaderAlertLine);
+        settingList.add(FacebookUrl);
+        settingList.add(InstagramUrl);
+        settingList.add(TelegramUrl);
+        settingList.add(YoutubeUrl);
+        settingList.add(YoutubeUrl);
         return settingList;
     }
 
@@ -64,6 +85,7 @@ public enum SettingEnum {
         List<SettingEnum> settingList = new ArrayList<>();
         settingList.add(PackingCharges);
         settingList.add(PackingWeight);
+        settingList.add(CodCharges);
         return settingList;
     }
 

@@ -5,6 +5,7 @@ import com.bt.ecommerce.bean.ResponsePacket;
 import com.bt.ecommerce.configuration.SpringBeanContext;
 import com.bt.ecommerce.exception.BadRequestException;
 import com.bt.ecommerce.primary.controller._BaseController;
+import com.bt.ecommerce.primary.dto.CategoryDto;
 import com.bt.ecommerce.primary.dto.ItemDto;
 import com.bt.ecommerce.primary.pojo.user.SystemUser;
 import com.bt.ecommerce.security.JwtUserDetailsService;
@@ -70,7 +71,7 @@ public class AdminItemController extends _BaseController {
         return new ResponseEntity<>(ResponsePacket.builder()
                 .errorCode(0)
                 .message("ecommerce.common.message.get_all")
-                .responsePacket(itemService.list(false, list.getPageNumber(), list.getPageSize(), list.getSearch()))
+                .responsePacket(itemService.listData(list))
                 .build(), HttpStatus.OK);
     }
 
@@ -146,6 +147,50 @@ public class AdminItemController extends _BaseController {
                 .errorCode(0)
                 .message("ecommerce.common.message.get_key_value_list")
                 .responsePacket(itemService.listInKeyValue())
+                .build(), HttpStatus.OK);
+    }
+    @TranslateResponseMessage
+    @GetMapping("/parent-cate-item-seq-detail/{categoryUuid}")
+    protected ResponseEntity<ResponsePacket> parentCatSequenceDetail(@PathVariable("categoryUuid") String categoryUuid) throws BadRequestException{
+        SystemUser loggedInUser = (SystemUser) SpringBeanContext.getBean(JwtUserDetailsService.class).getLoggedInUser();
+        return new ResponseEntity<>(ResponsePacket.builder()
+                .errorCode(0)
+                .message("ecommerce.common.message.get_all")
+                .responsePacket(itemService.itemSequenceDetailByParentCategory(categoryUuid))
+                .build(), HttpStatus.OK);
+    }
+
+    @TranslateResponseMessage
+    @GetMapping("/sub-cate-item-seq-detail/{categoryUuid}")
+    protected ResponseEntity<ResponsePacket> subCatSequenceDetail(@PathVariable("categoryUuid") String categoryUuid) throws BadRequestException{
+        SystemUser loggedInUser = (SystemUser) SpringBeanContext.getBean(JwtUserDetailsService.class).getLoggedInUser();
+        return new ResponseEntity<>(ResponsePacket.builder()
+                .errorCode(0)
+                .message("ecommerce.common.message.get_all")
+                .responsePacket(itemService.itemSequenceDetailBySubCategory(categoryUuid))
+                .build(), HttpStatus.OK);
+    }
+
+
+    @TranslateResponseMessage
+    @PostMapping("/update-Item-Ordering")
+    public ResponseEntity<ResponsePacket> updateItemDisplayOrdering(@RequestBody ItemDto.ItemSequenceReorder itemSequenceReorder) {
+        SystemUser loggedInUser = (SystemUser) SpringBeanContext.getBean(JwtUserDetailsService.class).getLoggedInUser();
+        itemService.reorderingItemSequence(itemSequenceReorder);
+        return new ResponseEntity<>(ResponsePacket.builder()
+                .errorCode(0)
+                .message("ecommerce.common.message.update")
+                .build(), HttpStatus.OK);
+    }
+
+    @TranslateResponseMessage
+    @DeleteMapping("/hard-delete/{uuid}")
+    protected ResponseEntity<ResponsePacket> hardDelete(@PathVariable("uuid") String uuid) throws BadRequestException {
+        SystemUser loggedInUser = (SystemUser) SpringBeanContext.getBean(JwtUserDetailsService.class).getLoggedInUser();
+        itemService.hardDelete(uuid);
+        return new ResponseEntity<>(ResponsePacket.builder()
+                .errorCode(0)
+                .message("ecommerce.common.message.deleted")
                 .build(), HttpStatus.OK);
     }
 }

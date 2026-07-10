@@ -25,7 +25,10 @@ public class CouponCodeDto extends AbstractDto{
         private Double discountValue;
         private long maxDiscountAmount;
         private Integer maxUsePerUser;
-        private Integer usedCount;
+        private Integer usedCount = 0;
+        private Boolean referralCoupon;
+        private Boolean shippingCoupon;
+
     }
 
     @Getter
@@ -41,7 +44,10 @@ public class CouponCodeDto extends AbstractDto{
         private Double discountValue;
         private long maxDiscountAmount;
         private Integer maxUsePerUser;
-        private Integer usedCount;
+        private Integer usedCount = 0;
+        private Boolean referralCoupon;
+        private Boolean shippingCoupon;
+
     }
 
     @Getter
@@ -58,5 +64,8 @@ public class CouponCodeDto extends AbstractDto{
         private long maxDiscountAmount;
         private Integer maxUsePerUser;
         private Integer usedCount;
+        private Boolean referralCoupon;
+        private Boolean shippingCoupon;
+
     }
 }

@@ -24,7 +24,13 @@ public class Constants {
             "/webjars/springfox-swagger-ui/**",
             "/csrf",
             "/v1/**",
+            "/pages/**",
+            "/encodeRajLMS/**",
+            "/decodeRajLMS/**",
+            "/customer/v1/razorPay/webHookTransaction/**",
+            "/customer/v1/razorPay/webHookTransactionNew/**",
+            "/sitemap.xml/**"
     };
     public static final String[] MONITORING_PATTERNS = new String[]{"/actuator/**"};
-    public static final String[] PROTECTED_PATTERNS = new String[]{"/admin/**", "/customer/**"  ,"/ops/**"};
+    public static final String[] PROTECTED_PATTERNS = new String[]{"/admin/**", "/customer/**"  ,"/ops/**","/store/**"};
 }

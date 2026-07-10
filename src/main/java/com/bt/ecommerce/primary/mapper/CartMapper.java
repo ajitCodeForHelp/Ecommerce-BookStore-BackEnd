@@ -10,7 +10,6 @@ import org.mapstruct.factory.Mappers;
 @Mapper(componentModel = "spring")
 public interface CartMapper {
     CartMapper MAPPER = Mappers.getMapper(CartMapper.class);
-
     @Mapping(expression = "java(com.bt.ecommerce.utils.DateUtils.getTimeStamp(cart.getCreatedAt()))", target = "createdAtTimeStamp")
     @Mapping(expression = "java(com.bt.ecommerce.utils.DateUtils.getTimeStamp(cart.getModifiedAt()))", target = "modifiedAtTimeStamp")
     CartDto.DetailCart mapToDetailCartDto(Cart cart);

@@ -43,12 +43,12 @@ public class CustomerCartController extends _BaseController {
     @PutMapping("/updateCart/{deviceId}/{cartUuid}")
     public ResponseEntity<ResponsePacket> updateCart(@RequestHeader(value = "Authorization", required = false) String authorizationToken,
                                                      @PathVariable(value = "deviceId", required = false) String deviceId,
-                                                     @PathVariable("cartUuid") String uuid,
+                                                     @PathVariable("cartUuid") String cartUuid,
                                                      @Valid @RequestBody CartDto.UpdateCart cart) throws BadRequestException {
-        cartService.updateCart(authorizationToken, deviceId, uuid, cart);
         return new ResponseEntity<>(ResponsePacket.builder()
                 .errorCode(0)
                 .message("ecommerce.common.message.update")
+                .responsePacket(cartService.updateCart(authorizationToken, deviceId, cartUuid, cart))
                 .build(), HttpStatus.OK);
     }
 
@@ -56,17 +56,17 @@ public class CustomerCartController extends _BaseController {
     @PutMapping("/removeItemFromCart/{cartUuid}/{itemUuid}")
     public ResponseEntity<ResponsePacket> removeItemFromCart(@PathVariable("cartUuid") String cardUuid,
                                                              @PathVariable("itemUuid") String itemUuid) throws BadRequestException {
-        cartService.removeItemFromCart(cardUuid, itemUuid);
         return new ResponseEntity<>(ResponsePacket.builder()
                 .errorCode(0)
+                .responsePacket(cartService.removeItemFromCart(cardUuid, itemUuid))
                 .message("ecommerce.common.message.cart_item_removed")
                 .build(), HttpStatus.OK);
     }
     @TranslateResponseMessage
-    @PutMapping("/applyCouponCode/{cartUuid}/{couponCodeUuid}")
-    public ResponseEntity<ResponsePacket> applyCouponCode(@PathVariable("cartUuid") String cardUuid,
-                                                             @PathVariable("couponCodeUuid") String couponCodeUuid) throws BadRequestException {
-        cartService.applyCouponCode(cardUuid, couponCodeUuid);
+    @PutMapping("/applyCouponCode/{cartUuid}/{couponCode}")
+    public ResponseEntity<ResponsePacket> applyCouponCode(@PathVariable("cartUuid") String cartUuid,
+                                                             @PathVariable("couponCode") String couponCodeUuid) throws BadRequestException {
+        cartService.applyCouponCode(cartUuid, couponCodeUuid);
         return new ResponseEntity<>(ResponsePacket.builder()
                 .errorCode(0)
                 .message("ecommerce.common.message.cart_coupon_code_apply")
@@ -98,9 +98,9 @@ public class CustomerCartController extends _BaseController {
     public ResponseEntity<ResponsePacket> updateItemQuantity(@PathVariable("cartUuid") String cartUuid,
                                                              @PathVariable("itemUuid") String itemUuid,
                                                              @PathVariable("itemQuantity") long itemQuantity) throws BadRequestException {
-        cartService.updateItemQuantity(cartUuid, itemUuid, itemQuantity);
         return new ResponseEntity<>(ResponsePacket.builder()
                 .errorCode(0)
+                .responsePacket(cartService.updateItemQuantity(cartUuid, itemUuid, itemQuantity))
                 .message("ecommerce.common.message.update_item_quantity")
                 .build(), HttpStatus.OK);
     }

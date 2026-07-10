@@ -1,9 +1,11 @@
 package com.bt.ecommerce.primary.service;
 
+import com.bt.ecommerce.configuration.SpringBeanContext;
 import com.bt.ecommerce.exception.BadRequestException;
 import com.bt.ecommerce.primary.dto.SettingDto;
 import com.bt.ecommerce.primary.pojo.Setting;
 import com.bt.ecommerce.primary.pojo.enums.SettingEnum;
+import com.bt.ecommerce.utils.Const;
 import com.bt.ecommerce.utils.TextUtils;
 import com.google.gson.Gson;
 import com.google.gson.reflect.TypeToken;
@@ -113,6 +115,7 @@ public class SettingService extends _BaseService {
             settingsToUpdate.add(updateSetting);
         }
         settingRepository.saveAll(settingsToUpdate);
+        SpringBeanContext.getBean(Const.class).refreshSystemSetting();
     }
     public double getBaseChargesValue(SettingEnum settingEnum) {
         if (!SettingEnum.getChargesList().contains(settingEnum)) {
@@ -142,5 +145,13 @@ public class SettingService extends _BaseService {
             }
         }
         return (standardDelivery) ? standardDeliveryCharges : expressDeliveryCharges;
+    }
+
+    public String getSettingValueByKey(SettingEnum key) {
+        Setting setting = settingRepository.findFirstBySettingKey(key);
+        if (setting != null) {
+            return setting.getSettingValue();
+        }
+        return "";
     }
 }

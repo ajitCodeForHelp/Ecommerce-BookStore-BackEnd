@@ -7,11 +7,17 @@ public enum OrderStatusEnum {
 
     CANCELLED("CANCELLED"),
 
+
+    PARTIAL_REFUNDED("PARTIAL_REFUNDED"),
+
     REFUND("REFUND"),
 
     MESSAGE_SENT("MESSAGE_SENT"),
 
     EMAIL_SENT("EMAIL_SENT"),
+
+    TRACKING_DETAIL_UPDATED("TRACKING_DETAIL_UPDATED"),
+
     ;
     String type;
 

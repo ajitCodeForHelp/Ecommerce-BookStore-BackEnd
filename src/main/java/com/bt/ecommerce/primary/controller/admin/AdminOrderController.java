@@ -4,10 +4,10 @@ import com.bt.ecommerce.annotation.TranslateResponseMessage;
 import com.bt.ecommerce.bean.ResponsePacket;
 import com.bt.ecommerce.exception.BadRequestException;
 import com.bt.ecommerce.primary.controller._BaseController;
-import com.bt.ecommerce.primary.dto.CommonDto;
 import com.bt.ecommerce.primary.dto.OrderDto;
 import com.bt.ecommerce.primary.dto.OrderDto.UpdateOrdersTrackingIds;
 import com.bt.ecommerce.primary.pojo.enums.OrderStatusEnum;
+import com.fasterxml.jackson.core.JsonProcessingException;
 import jakarta.validation.Valid;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.http.HttpStatus;
@@ -86,6 +86,18 @@ public class AdminOrderController extends _BaseController {
                 .build(), HttpStatus.OK);
     }
 
+
+    @TranslateResponseMessage
+    @PutMapping("/updateHistoryOrdersTrackingId")
+    public ResponseEntity<ResponsePacket> updateHistoryOrdersTrackingId(
+            @Valid @RequestBody List<UpdateOrdersTrackingIds> request) throws BadRequestException {
+        orderService.updateHistoryOrdersTrackingId(request);
+        return new ResponseEntity<>(ResponsePacket.builder()
+                .errorCode(0)
+                .message("ecommerce.common.message.update")
+                .build(), HttpStatus.OK);
+    }
+
     @TranslateResponseMessage
     @PutMapping("/updateOrderStatus/{orderId}/{orderStatus}")
     public ResponseEntity<ResponsePacket> updateOrderStatus(
@@ -137,6 +149,67 @@ public class AdminOrderController extends _BaseController {
                 .errorCode(0)
                 .message("ecommerce.common.message.get_all")
                 .responsePacket(orderHistoryService.orderHistoryList())
+                .build(), HttpStatus.OK);
+    }
+
+
+    @TranslateResponseMessage
+    @PostMapping("/cancelOrder/{orderId}")
+    public ResponseEntity<ResponsePacket> cancelOrder(@PathVariable(value = "orderId") String orderId ,@RequestBody OrderDto.CancelOrder cancelOrder) throws BadRequestException, JsonProcessingException {
+        orderService.cancelOrder(orderId,cancelOrder);
+        return new ResponseEntity<>(ResponsePacket.builder()
+                .errorCode(0)
+                .message("ecommerce.common.message.get")
+                .build(), HttpStatus.OK);
+    }
+
+    @TranslateResponseMessage
+    @PostMapping("/cancelHistoryOrder/{orderId}")
+    public ResponseEntity<ResponsePacket> cancelHistoryOrder(@PathVariable(value = "orderId") String orderId ,@RequestBody OrderDto.CancelOrder cancelOrder) throws BadRequestException, JsonProcessingException {
+        orderService.cancelHistoryOrder(orderId,cancelOrder);
+        return new ResponseEntity<>(ResponsePacket.builder()
+                .errorCode(0)
+                .message("ecommerce.common.message.get")
+                .build(), HttpStatus.OK);
+    }
+
+    @TranslateResponseMessage
+    @PostMapping("/partialCancelOrder/{orderId}")
+    public ResponseEntity<ResponsePacket> partialCancelOrder(@PathVariable(value = "orderId") String orderId ,@RequestBody OrderDto.PartialCancelOrder partialCancelOrder) throws BadRequestException, JsonProcessingException {
+        orderService.partialCancelOrder(orderId,partialCancelOrder);
+        return new ResponseEntity<>(ResponsePacket.builder()
+                .errorCode(0)
+                .message("ecommerce.common.message.get")
+                .build(), HttpStatus.OK);
+    }
+
+    @TranslateResponseMessage
+    @PostMapping("/partialCancelHistoryOrder/{orderId}")
+    public ResponseEntity<ResponsePacket> partialCancelHistoryOrder(@PathVariable(value = "orderId") String orderId ,@RequestBody OrderDto.PartialCancelOrder partialCancelOrder) throws BadRequestException, JsonProcessingException {
+        orderService.partialCancelHistoryOrder(orderId,partialCancelOrder);
+        return new ResponseEntity<>(ResponsePacket.builder()
+                .errorCode(0)
+                .message("ecommerce.common.message.get")
+                .build(), HttpStatus.OK);
+    }
+
+    @TranslateResponseMessage
+    @PostMapping("/saveOrderNotes/{orderId}")
+    public ResponseEntity<ResponsePacket> orderNotesSave(@PathVariable(value = "orderId") String orderId ,@RequestBody OrderDto.SaveOrderNotes saveOrderNotes) throws BadRequestException, JsonProcessingException {
+        orderService.saveOrderNotes(orderId,saveOrderNotes);
+        return new ResponseEntity<>(ResponsePacket.builder()
+                .errorCode(0)
+                .message("ecommerce.common.message.get")
+                .build(), HttpStatus.OK);
+    }
+
+    @TranslateResponseMessage
+    @PostMapping("/saveHistoryOrderNotes/{orderId}")
+    public ResponseEntity<ResponsePacket> saveHistoryOrderNotes(@PathVariable(value = "orderId") String orderId ,@RequestBody OrderDto.SaveOrderNotes saveOrderNotes) throws BadRequestException, JsonProcessingException {
+        orderService.saveHistoryOrderNotes(orderId,saveOrderNotes);
+        return new ResponseEntity<>(ResponsePacket.builder()
+                .errorCode(0)
+                .message("ecommerce.common.message.get")
                 .build(), HttpStatus.OK);
     }
 

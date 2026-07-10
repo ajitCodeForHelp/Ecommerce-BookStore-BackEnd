@@ -5,7 +5,17 @@ public enum PaymentGatewayStatusEnum {
     cancelled("cancelled"),
     expired("expired"),
     Refunded("Refunded"),
-    created("created")
+    created("created"),
+    opened("opened"),
+    failed("failed"),
+    under_verification("under_verification"),
+    RefundPending("RefundPending"),
+    RefundFailed("RefundFailed"),
+
+    authorized("authorized"),
+
+    Partial_refunded("Partial_refunded"),
+
     ;
     String type;
 

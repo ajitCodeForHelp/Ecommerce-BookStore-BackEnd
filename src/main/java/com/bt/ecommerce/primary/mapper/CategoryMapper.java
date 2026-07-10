@@ -17,6 +17,9 @@ public interface CategoryMapper {
     @Mapping(expression = "java(com.bt.ecommerce.utils.DateUtils.getTimeStamp(category.getModifiedAt()))", target = "modifiedAtTimeStamp")
     CategoryDto.DetailCategory mapToDetailDto(Category category);
 
+
+    CategoryDto.CatSubCatSequenceDetail mapToSequnceDetailDto(Category category);
+
     Category mapToPojo(CategoryDto.SaveCategory create);
 
     Category mapToPojo(DisplayCategoryDto.SaveDisplayCategory create);
@@ -29,6 +32,7 @@ public interface CategoryMapper {
 
     @Mapping(expression = "java(category.getUuid())", target = "key")
     @Mapping(expression = "java(category.getUuid())", target = "value")
-    @Mapping(expression = "java(category.getTitle())", target = "label")
+//    @Mapping(expression = "java(category.getTitle())", target = "label")
+    @Mapping(expression = "java(category.getTitle() + (category.getDisplayCategory() ? \" (D)\" : \"\"))", target = "label")
     KeyValueDto mapToKeyPairDto(Category category);
 }

@@ -173,11 +173,47 @@ public class AdminCategoryController extends _BaseController {
     @TranslateResponseMessage
     @PostMapping("/assign-category/{uuid}")
     public ResponseEntity<ResponsePacket> assignCategoryToItem(@PathVariable("uuid") String uuid,
-                                                         @Valid @RequestBody CategoryDto.AssignCategory updateDto) throws BadRequestException {
+                                                               @Valid @RequestBody CategoryDto.AssignCategory updateDto) throws BadRequestException {
         categoryService.assignCategoryToItem(uuid, updateDto.getItemUuids());
         return new ResponseEntity<>(ResponsePacket.builder()
                 .errorCode(0)
                 .message("ecommerce.common.message.update")
                 .build(), HttpStatus.OK);
     }
+
+    @TranslateResponseMessage
+    @PostMapping("/update-Cat-SubCat-Display-Ordering")
+    public ResponseEntity<ResponsePacket> updateCatSubCatDisplayOrdering(@RequestBody CategoryDto.CatSubCatSequenceReorder catSubCatSequence) {
+        SystemUser loggedInUser = (SystemUser) SpringBeanContext.getBean(JwtUserDetailsService.class).getLoggedInUser();
+        categoryService.reorderingCatSubCatSequence(catSubCatSequence);
+        return new ResponseEntity<>(ResponsePacket.builder()
+                .errorCode(0)
+                .message("ecommerce.common.message.update")
+                .build(), HttpStatus.OK);
+    }
+
+
+    @TranslateResponseMessage
+    @GetMapping("/parent-category-sequence-detail")
+    protected ResponseEntity<ResponsePacket> parentCategorySequenceDetail(){
+        SystemUser loggedInUser = (SystemUser) SpringBeanContext.getBean(JwtUserDetailsService.class).getLoggedInUser();
+        return new ResponseEntity<>(ResponsePacket.builder()
+                .errorCode(0)
+                .message("ecommerce.common.message.get_all")
+                .responsePacket(categoryService.categorySequenceDetail())
+                .build(), HttpStatus.OK);
+    }
+
+    @TranslateResponseMessage
+    @GetMapping("/sub-category-sequence-detail/{parentCategoryId}")
+    protected ResponseEntity<ResponsePacket> parentCategorySequenceDetail(@PathVariable("parentCategoryId") String parentCategoryUuid) throws BadRequestException{
+        SystemUser loggedInUser = (SystemUser) SpringBeanContext.getBean(JwtUserDetailsService.class).getLoggedInUser();
+        return new ResponseEntity<>(ResponsePacket.builder()
+                .errorCode(0)
+                .message("ecommerce.common.message.get_all")
+                .responsePacket(categoryService.subCategorySequenceDetail(parentCategoryUuid))
+                .build(), HttpStatus.OK);
+    }
 }
+
+

@@ -24,7 +24,7 @@ public class Cart extends _BasicEntity {
     private List<ObjectId> itemIds = new ArrayList<>();
     private List<ItemDetail> itemDetailList = new ArrayList<>();
 
-    private boolean standardDelivery = false;
+    private boolean standardDelivery = true;
     private double subTotal = 0.0;
 
     private ObjectId couponCodeId;
@@ -32,7 +32,10 @@ public class Cart extends _BasicEntity {
     private double couponDiscountAmount = 0.0;
     private double packingCharges = 0.0;
     private double deliveryCharges = 0.0;
+    private boolean cashOnDelivery;
+    private double codCharges = 0.0;
     private double orderTotal = 0.0;
+    private boolean codAvailable;
 
 
     @Setter
@@ -45,6 +48,8 @@ public class Cart extends _BasicEntity {
         private String userCustomerLastName;
         private String userCustomerIsdCode;
         private String userCustomerMobile;
+        private String userCustomerEmail;
+
     }
 
     @Setter
@@ -54,7 +59,7 @@ public class Cart extends _BasicEntity {
 
         private String itemUuid;
         private String title;
-        private String description;
+        private String customerDescription;
         private double Mrp;
         private double sellingPrice; /// use for calculation
         private List<String> itemImageUrls;
@@ -69,7 +74,6 @@ public class Cart extends _BasicEntity {
     @Getter
     public static class CustomerAddressDetail {
         private String addressUuid;
-
         private Double latitude;
         private Double longitude;
         private String addressLine1;
@@ -79,6 +83,11 @@ public class Cart extends _BasicEntity {
         private String stateTitle;
         private String cityTitle;
         private String pinCode;
+
+        private String firstName;
+        private String lastName;
+        private String mobileNumber;
+        private String email;
     }
 
 

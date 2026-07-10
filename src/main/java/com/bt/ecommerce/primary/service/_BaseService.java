@@ -15,6 +15,8 @@ public class _BaseService {
     @Autowired protected CategoryRepository categoryRepository;
     @Autowired protected ItemRepository itemRepository;
     @Autowired protected CartRepository cartRepository;
+
+    @Autowired protected InventoryCartRepository inventoryCartRepository;
     @Autowired protected AddressRepository addressRepository;
     @Autowired protected EcommerceJsonRepository ecommerceJsonRepository;
     @Autowired protected CouponCodeRepository couponCodeRepository;
@@ -33,9 +35,9 @@ public class _BaseService {
     @Autowired protected PublisherRepository publisherRepository;
     @Autowired protected TaxRepository taxRepository;
     @Autowired protected OrderHistoryRepository orderHistoryRepository;
-
-
-
+    @Autowired protected CourierPartnerRepository courierPartnerRepository;
+    @Autowired protected VendorRepository vendorRepository;
+    @Autowired protected StickyNotesItemRepository stickyNotesItemRepository;
 
     protected DataTableResponsePacket getDataTableResponsePacket(Page pageData, List data) {
         DataTableResponsePacket responsePacket = new DataTableResponsePacket();

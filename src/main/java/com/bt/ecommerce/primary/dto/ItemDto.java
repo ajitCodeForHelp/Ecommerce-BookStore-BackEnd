@@ -21,6 +21,7 @@ public class ItemDto extends AbstractDto{
 
         @NotNull private String title;
         private String description;
+        private String customerDescription;
         @NotNull private double Mrp;
         @NotNull private double sellingPrice;
         private List<String> itemImageUrls;
@@ -30,6 +31,12 @@ public class ItemDto extends AbstractDto{
         private String publisherUuid;
         private String taxUuid;
         private String otherDataJson;
+
+        private Boolean isFreeShipping = Boolean.FALSE;
+
+        private String videoUrl;
+        private String pdfUrl;
+
 
     }
     @Setter
@@ -40,6 +47,7 @@ public class ItemDto extends AbstractDto{
 
         @NotNull private String title;
         private String description;
+        private String customerDescription;
         @NotNull private double Mrp;
         @NotNull private double sellingPrice;
         private List<String> itemImageUrls;
@@ -49,6 +57,11 @@ public class ItemDto extends AbstractDto{
         private String publisherUuid;
         private String taxUuid;
         private String otherDataJson;
+        private Boolean isFreeShipping = Boolean.FALSE;
+
+        private String videoUrl;
+        private String pdfUrl;
+
     }
     @Setter
     @Getter
@@ -59,6 +72,7 @@ public class ItemDto extends AbstractDto{
         private BasicParent taxDetails;
 
         private String title;
+        private String customerDescription;
         private String description;
         private double Mrp;
         private double sellingPrice;
@@ -68,19 +82,33 @@ public class ItemDto extends AbstractDto{
         private double weight;
         private String otherDataJson;
         private Boolean stockOut;
+        private String itemCode;
+        private Boolean isFreeShipping = Boolean.FALSE;
+
+        private String videoUrl;
+        private String pdfUrl;
+
     }
 
     @Setter
     @Getter
     public static class GetList extends _BasePageRequest {
         private String search;
+        Boolean active;
+        Boolean deleted;
+        Boolean stockOut;
+        String keyword;
+        String publisherId;
+        String categoryId;
+        String subCategoryId;
+        String sortBy;
     }
     @Setter
     @Getter
     public static class ItemSearchDto {
         private String uuid;
         private String title;
-        private String description;
+        private String customerDescription;
         private double Mrp;
         private double sellingPrice;
         private List<String> itemImageUrls;
@@ -91,6 +119,36 @@ public class ItemDto extends AbstractDto{
         private Boolean stockOut;
         private BasicParent publisherDetails;
         private BasicParent taxDetails;
+        private String itemCode;
+        private Boolean isFreeShipping = Boolean.FALSE;
+
+        private String videoUrl;
+        private String pdfUrl;
+
+
+    }
+
+
+
+
+    @Setter
+    @Getter
+    public static class ItemSequenceReorder {
+        @NotNull private List<ItemDto.ItemSequence> itemSequences;
+    }
+
+    @Setter
+    @Getter
+    public static class ItemSequence {
+        @NotNull private String id;
+        @NotNull private int sequenceNo;
+    }
+    @Setter
+    @Getter
+    public static class ItemSequenceDetail {
+        private String uuid;
+        private int sequenceNo;
+        private String title;
     }
 
 

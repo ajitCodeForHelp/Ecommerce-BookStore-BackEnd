@@ -2,8 +2,10 @@ package com.bt.ecommerce.primary.repository;
 
 import com.bt.ecommerce.primary.pojo.Item;
 import org.bson.types.ObjectId;
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
+import org.springframework.data.mongodb.core.MongoTemplate;
 import org.springframework.data.mongodb.repository.MongoRepository;
 import org.springframework.data.mongodb.repository.Query;
 
@@ -25,13 +27,45 @@ public interface ItemRepository extends MongoRepository<Item, ObjectId> {
 //            "}")
 //    List<Item> findByCategoryId(ObjectId categoryId);
 
-    @Query(value = "{" +
-            "  '$or' : [" +
-            "    { 'parentCategoryIds' : { '$in' : [?0] } }," +
-            "    { 'subCategoryIds'    : { '$in' : [?0] } }" +
-            "  ]" +
-            "}")
+//    @Query(value = "{" +
+//            "  '$or' : [" +
+//            "    { 'parentCategoryIds' : { '$in' : [?0] } }," +
+//            "    { 'subCategoryIds'    : { '$in' : [?0] } }" +
+//            "  ]" +
+//            "}")
+//    List<Item> findByCategoryId(ObjectId categoryId);
+
+
+    @Query(value = "{ " +
+            "   $and : [" +
+            "       { 'active'  : true }," +
+            "       { 'deleted' : false }," +
+            "       { $or : [ " +
+            "           { 'parentCategoryIds' : { '$in' : [?0] } }," +
+            "           { 'subCategoryIds'    : { '$in' : [?0] } }" +
+            "        ] }" +
+            "   ]" +
+            "}"
+    )
     List<Item> findByCategoryId(ObjectId categoryId);
+
+
+    @Query(value = "{ " +
+            "'active': true, " +
+            "'deleted': false, " +
+            "'parentCategoryIds': { '$in': [?0] }" +
+            "}")
+    List<Item> findByParentCategoryId(ObjectId parentCategoryId);
+
+
+    @Query(value = "{ " +
+            "'active': true, " +
+            "'deleted': false, " +
+            "'subCategoryIds': { '$in': [?0] }" +
+            "}")
+    List<Item> findBySubCategoryId(ObjectId subCategoryId);
+
+
 
     @Query(value = "" +
             "{" +
@@ -40,17 +74,15 @@ public interface ItemRepository extends MongoRepository<Item, ObjectId> {
             "}")
     List<Item> findByActiveAndDeleted();
 
-    @Query(value = "" +
-            "{" +
+    @Query(value = "{" +
             "  'active'  : { '$eq' : ?0 }," +
-            "  'deleted' : { '$eq' : ?1 }," +
-            "}")
+            "  'deleted' : { '$eq' : ?1 }" +
+            "}", sort = "{ 'createdAt' : -1 }")
     List<Item> findByActiveAndDeleted(boolean active, boolean deleted);
 
-    @Query(value = "" +
-            "{" +
-            "  'deleted' : { '$eq' : ?0 }," +
-            "}")
+    @Query(value = "{" +
+            "  'deleted' : { '$eq' : ?0 }" +
+            "}", sort = "{ 'createdAt' : -1 }")
     List<Item> findByDeleted(boolean deleted);
 
     @Query(value = "" +
@@ -72,10 +104,44 @@ public interface ItemRepository extends MongoRepository<Item, ObjectId> {
     )
     Page<Item> findByDeleted(boolean deleted, String search, Pageable pageable);
 
-    @Query(value = "" +
-            "{" +
-            "  'active' : { '$eq' : true }," +
-            "  'title'  : { $regularExpression : { pattern : ?0, options : 'i'} } " +
+//    @Query(value = "" +
+//            "{" +
+//            "  'active' : { '$eq' : true }," +
+//            "  'title'  : { $regularExpression : { pattern : ?0, options : 'i'} } " +
+//            "}")
+//    List<Item> findByTitle(String search, Pageable pageable);
+
+//    @Query(value = "" +
+//            "{" +
+//            "  '$and' : [" +
+//            "    { 'active' : { '$eq' : true } }," +
+//            "    { '$or' : [" +
+//            "      { 'title' : { '$regularExpression' : { 'pattern' : ?0, 'options' : 'i' } } }," +
+//            "      { 'description' : { '$regularExpression' : { 'pattern' : ?0, 'options' : 'i' } } }" +
+//            "    ] }" +
+//            "  ]" +
+//            "}")
+//    List<Item> findByTitle(String search, Pageable pageable);
+
+    @Query(value = "{" +
+            "  '$and': [" +
+            "    { 'active': true }," +
+            "    { '$or': [" +
+            "      { 'title': { '$regex': ?0, '$options': 'i' } }," +
+            "      { 'description': { '$regex': ?0, '$options': 'i' } }," +
+//            "      { 'otherDataJson': { '$regex': '\"author\"\\s*:\\s*\"' + ?0 + '\"', '$options': 'i' } }" +
+            "      { 'otherDataJson': { '$regex': ?0, '$options': 'i' } }," +
+
+            "    ] }" +
+            "  ]" +
             "}")
     List<Item> findByTitle(String search, Pageable pageable);
+
+
+
+
+
+
+    List<Item> findByPublisherId(ObjectId publisherId);
+
 }

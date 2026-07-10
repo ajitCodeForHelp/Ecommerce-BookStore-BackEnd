@@ -32,6 +32,14 @@ public class _BaseController {
     @Autowired protected PublisherService publisherService;
     @Autowired protected TaxService taxService;
     @Autowired protected OrderHistoryService orderHistoryService;
+    @Autowired protected CourierPartnerService courierPartnerService;
+    @Autowired protected PaymentTransactionService paymentTransactionService;
+    @Autowired protected DashboardService dashboardService;
+    @Autowired protected InventoryCartService inventoryCartService;
+    @Autowired protected VendorService vendorService;
+
+    @Autowired protected StickyNotesItemService stickyNotesItemService;
+
 
 
 }

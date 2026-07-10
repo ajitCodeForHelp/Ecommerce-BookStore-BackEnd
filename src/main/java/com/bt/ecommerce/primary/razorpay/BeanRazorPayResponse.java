@@ -7,21 +7,22 @@ import java.util.ArrayList;
 
 public class BeanRazorPayResponse {
     @Data
-    public class Customer{
+    public class Customer {
         public String contact;
         public String email;
         public String name;
     }
+
     @Data
 
-    public class Notify{
+    public class Notify {
         public boolean email;
         public boolean sms;
         public boolean whatsapp;
     }
-    @Data
 
-    public class Root{
+    @Data
+    public class Root {
         public boolean accept_partial;
         public int amount;
         public int amount_paid;
@@ -51,6 +52,13 @@ public class BeanRazorPayResponse {
     }
 
 
+    @Data
+    public class RootForOrderId {
+        public String id;
+        public int amount;
+        public String status;
+        public String receipt;
+    }
 
 }
 

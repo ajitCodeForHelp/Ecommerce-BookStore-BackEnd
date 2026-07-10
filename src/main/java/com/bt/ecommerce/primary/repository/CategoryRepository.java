@@ -107,12 +107,11 @@ public interface CategoryRepository extends MongoRepository<Category, ObjectId> 
             "}")
     List<Category> findByCategory();
 
-    @Query(value = "" +
-            "{" +
+    @Query(value = "{" +
             "  'active'  : { '$eq' : ?0 }," +
             "  'deleted' : { '$eq' : ?1 }," +
-            "  'displayCategory' : { '$ne' : true }," +
-            "}")
+            "  'displayCategory' : { '$ne' : true }" +
+            "}", sort = "{ 'createdAt' : -1 }")
     List<Category> findByActiveAndDeleted(boolean active, boolean deleted);
 
     @Query(value = "" +
@@ -122,4 +121,16 @@ public interface CategoryRepository extends MongoRepository<Category, ObjectId> 
             "  'displayCategory' : { '$eq' : true }," +
             "}")
     List<Category> findByActiveAndDeletedForDisplay(boolean active, boolean deleted);
+
+    @Query(value = "{" +
+            "'parentCategoryId': null," +
+            "'active': true," +
+            "'deleted': false," +
+            "'displayCategory': false" +
+            "}")
+    List<Category> findParentCategories();
+
+
+    @Query(value = "{ 'parentCategoryId': ?0 }")
+    List<Category> findByParentCategoryId(ObjectId parentCategoryId);
 }

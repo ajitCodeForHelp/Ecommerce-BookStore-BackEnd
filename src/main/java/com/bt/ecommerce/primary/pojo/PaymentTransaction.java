@@ -3,11 +3,11 @@ package com.bt.ecommerce.primary.pojo;
 
 import com.bt.ecommerce.primary.pojo.enums.PaymentGateWayEnum;
 import com.bt.ecommerce.primary.pojo.enums.PaymentGatewayStatusEnum;
-import com.bt.ecommerce.primary.pojo.enums.PaymentStatusEnum;
 import lombok.AllArgsConstructor;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
+import org.bson.types.ObjectId;
 import org.springframework.data.mongodb.core.mapping.Document;
 
 import javax.persistence.*;
@@ -18,16 +18,8 @@ import java.util.Date;
 @NoArgsConstructor
 @AllArgsConstructor
 @Document(collection = "payment_transaction")
-public class PaymentTransaction {
-    @Id
-    @GeneratedValue(strategy = GenerationType.IDENTITY)
-    @Basic(optional = false)
-    protected Long recordId;
-
-
-    @Temporal(TemporalType.TIMESTAMP)
-    protected Date createdAt = new Date();
-
+public class PaymentTransaction extends _BasicEntity{
+    private Long recordId;
     // Our System Generated ID
     private String paymentTransactionRefId;
 
@@ -49,7 +41,7 @@ public class PaymentTransaction {
 
     private String orderId;
 
-    private Long loggedInCustomerId;
+    private ObjectId loggedInCustomerId;
 
     private Boolean paymentCaptured;
 
