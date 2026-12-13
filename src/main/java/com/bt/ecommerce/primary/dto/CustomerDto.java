@@ -17,6 +17,9 @@ public class CustomerDto extends AbstractDto{
         @NotNull private String isdCode;
         @NotNull private String mobile;
         @NotNull private VerificationTypeEnum verificationType;
+        // Captcha (see GET /guest-customer/v1/captcha). Required when otp.captcha.enabled=true
+        private String captchaId;
+        private String captchaAnswer;
     }
 
     @Setter

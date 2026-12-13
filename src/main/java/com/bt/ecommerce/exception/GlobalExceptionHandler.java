@@ -29,6 +29,22 @@ public class GlobalExceptionHandler {
                 .build(), HttpStatus.OK);
     }
 
+    // OTP abuse protection > captcha failed (errorCode 2) / rate limited (errorCode 3)
+    @ExceptionHandler(OtpGuardException.class)
+    public ResponseEntity<?> otpGuardExceptionHandling(OtpGuardException e) {
+        ResponseEntity.BodyBuilder response = ResponseEntity.ok();
+        if (e.getErrorCode() == OtpGuardException.RATE_LIMITED && e.getRetryAfterSeconds() > 0) {
+            response.header("Retry-After", String.valueOf(e.getRetryAfterSeconds()));
+        }
+        return response.body(ResponsePacket.builder()
+                .errorCode(e.getErrorCode())
+                .message(e.getMessage())
+                .responsePacket(e.getRetryAfterSeconds() > 0
+                        ? java.util.Map.of("retryAfterSeconds", e.getRetryAfterSeconds())
+                        : null)
+                .build());
+    }
+
     // 400 > Bad Request
     @ExceptionHandler(BadRequestException.class)
     public ResponseEntity<?> invalidDataExceptionHandling(Locale locale, BadRequestException e, WebRequest request) {

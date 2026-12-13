@@ -3,6 +3,15 @@ package com.bt.ecommerce.primary.controller.customer;
 import com.bt.ecommerce.annotation.TranslateResponseMessage;
 import com.bt.ecommerce.bean.ResponsePacket;
 import com.bt.ecommerce.exception.BadRequestException;
+import com.bt.ecommerce.exception.OtpGuardException;
+import com.bt.ecommerce.security.otp.CaptchaService;
+import com.bt.ecommerce.security.otp.ClientIpResolver;
+import com.bt.ecommerce.security.otp.OtpRateLimiter;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.http.CacheControl;
+import org.springframework.web.bind.annotation.GetMapping;
+import java.util.LinkedHashMap;
+import java.util.Map;
 import com.bt.ecommerce.messaging.SmsComponent;
 import com.bt.ecommerce.primary.controller._BaseController;
 import com.bt.ecommerce.primary.dto.CustomerDto;
@@ -27,6 +36,24 @@ import java.io.IOException;
 public class OneTimePasswordController extends _BaseController {
 
     private static final Logger logger = LogManager.getLogger(OneTimePasswordController.class);
+
+    @Autowired private OtpRateLimiter otpRateLimiter;
+    @Autowired private CaptchaService captchaService;
+    @Autowired private ClientIpResolver clientIpResolver;
+
+    /** Returns a fresh one-time captcha image. Must be solved and sent along with generateOtpNew_v1. */
+    @GetMapping("/captcha")
+    public ResponseEntity<ResponsePacket> captcha(HttpServletRequest httpRequest) throws OtpGuardException {
+        otpRateLimiter.checkAndCountCaptchaFetch(clientIpResolver.resolve(httpRequest));
+        String[] captcha = captchaService.generate();
+        Map<String, Object> body = new LinkedHashMap<>();
+        body.put("captchaId", captcha[0]);
+        body.put("image", captcha[1]);
+        body.put("captchaRequired", captchaService.isEnabled());
+        return ResponseEntity.ok()
+                .cacheControl(CacheControl.noStore())
+                .body(ResponsePacket.builder().errorCode(0).responsePacket(body).build());
+    }
 
 //    @TranslateResponseMessage
 //    @PostMapping("/generateOtp")
@@ -56,16 +83,27 @@ public class OneTimePasswordController extends _BaseController {
     @PostMapping("/generateOtpNew_v1")
     protected ResponseEntity<ResponsePacket> generateOtpNew_v1(@Valid @RequestBody CustomerDto.GenerateOtp generateOtp , HttpServletRequest httpRequest) throws BadRequestException {
 
-        String ip = getClientIp(httpRequest);
+        String ip = clientIpResolver.resolve(httpRequest);
         String userAgent = httpRequest.getHeader("User-Agent");
 
         log.info(
                 "OTP_REQUEST ip={} mobile={} userAgent={} -------  ",
                 ip,
-                "-------------",
+                maskMobile(generateOtp.getMobile()),
                 userAgent
         );
 
+        // Cheap structural check first, so garbage never reaches the SMS provider
+        if (generateOtp.getMobile() == null || !generateOtp.getMobile().matches("^[0-9]{6,15}$")) {
+            throw new BadRequestException("Please enter a valid mobile number.");
+        }
+
+        // 1) per IP limit (counted for every call, so captcha guessing is throttled as well)
+        otpRateLimiter.checkAndCountIp(ip);
+        // 2) captcha (single use)
+        captchaService.verify(generateOtp.getCaptchaId(), generateOtp.getCaptchaAnswer());
+        // 3) per mobile cooldown / limit + global hourly SMS cap
+        otpRateLimiter.checkAndCountMobileAndGlobal(generateOtp.getMobile());
 
         oneTimePasswordService.generateOtp(generateOtp);
         return new ResponseEntity<>(ResponsePacket.builder()
@@ -93,21 +131,9 @@ public class OneTimePasswordController extends _BaseController {
                 .build(), HttpStatus.OK);
     }
 
-    private String getClientIp(HttpServletRequest request) {
-
-        String xForwardedFor = request.getHeader("X-Forwarded-For");
-
-        if (xForwardedFor != null && !xForwardedFor.isBlank()) {
-            return xForwardedFor.split(",")[0].trim();
-        }
-
-        String realIp = request.getHeader("X-Real-IP");
-
-        if (realIp != null && !realIp.isBlank()) {
-            return realIp;
-        }
-
-        return request.getRemoteAddr();
+    private static String maskMobile(String mobile) {
+        if (mobile == null || mobile.length() < 4) return "****";
+        return "******" + mobile.substring(mobile.length() - 4);
     }
 
 }
