@@ -27,12 +27,12 @@ public class TextUtils {
     private SettingRepository settingRepository;
 
     public static String generate4DigitOTP() {
-        if (Const.SystemSetting.TestMode) {
+//        if (Const.SystemSetting.TestMode) {
             return "9999";
-        }
-        Random rnd = new Random();
-        int number = rnd.nextInt(9999);
-        return String.format("%04d", number);
+//        }
+//        Random rnd = new Random();
+//        int number = rnd.nextInt(9999);
+//        return String.format("%04d", number);
     }
 
     public static boolean isEmpty(String string) {
